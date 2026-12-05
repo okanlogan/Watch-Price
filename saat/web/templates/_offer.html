@@ -1,0 +1,24 @@
+<tr class="{% if offer.availability == 'out_of_stock' %}unavailable{% endif %}">
+  <th scope="row">
+    <span class="seller-name">{{ offer.site }}</span>
+    {% if offer.evidence_url %}
+    <a class="badge badge-{{ offer.tier }}" href="{{ offer.evidence_url }}" target="_blank" rel="noopener" title="Kanıtı aç">{{ offer.tier_label }}</a>
+    {% else %}
+    <span class="badge badge-{{ offer.tier }}" title="{{ offer.note }}">{{ offer.tier_label }}</span>
+    {% endif %}
+  </th>
+  <td class="stock">
+    {% if offer.price_kurus is none %}{% elif offer.availability == 'in_stock' %}Stokta{% elif offer.availability == 'out_of_stock' %}Stokta yok{% else %}Stok bilinmiyor{% endif %}
+  </td>
+  <td class="price">
+    {% if offer.price_kurus is none %}
+    <span class="no-price" title="Bu site fiyatın otomatik okunmasına izin vermiyor">Fiyat sitede</span>
+    {% else %}
+    {{ offer.price_kurus|price }}
+    {% if offer.change_kurus %}
+    <span class="change {{ 'down' if offer.change_kurus < 0 else 'up' }}">{{ '↓' if offer.change_kurus < 0 else '↑' }} önce {{ offer.previous_kurus|price }}</span>
+    {% endif %}
+    {% endif %}
+  </td>
+  <td class="go"><a href="{{ offer.url }}" target="_blank" rel="noopener">{{ 'Sitede gör' if offer.price_kurus is none else 'Satıcıya git' }} ↗</a></td>
+</tr>

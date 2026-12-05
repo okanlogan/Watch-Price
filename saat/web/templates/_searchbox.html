@@ -1,0 +1,16 @@
+<form class="searchbox" method="post" action="/ara" autocomplete="off">
+  <input id="q" name="q" type="search" value="{{ value|default('') }}" required
+         aria-label="Saat adı veya model kodu" placeholder="Ör. Casio GA-2100, Tissot PRX, L37823987"
+         hx-get="/oneri" hx-trigger="input changed delay:250ms" hx-target="#suggestions" hx-swap="innerHTML">
+  <button type="submit">Karşılaştır</button>
+  <div id="suggestions" class="suggestions"></div>
+</form>
+<script>
+  document.getElementById('suggestions').addEventListener('click', function (event) {
+    var item = event.target.closest('button[data-value]');
+    if (!item) return;
+    var form = this.closest('form');
+    form.q.value = item.dataset.value;
+    form.submit();
+  });
+</script>

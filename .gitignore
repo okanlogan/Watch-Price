@@ -1,0 +1,60 @@
+# --- Gizli bilgiler / yerel ortam ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+secrets/
+credentials*.json
+.claude/settings.local.json
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+.venv/
+venv/
+env/
+.python-version
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+.tox/
+.coverage
+.coverage.*
+htmlcov/
+*.prof
+
+# --- Node (ileride ön uç araçları eklenirse) ---
+node_modules/
+
+# --- Yerel veritabanları ve günlükler ---
+*.db
+*.db-wal
+*.db-shm
+*.db-journal
+*.sqlite
+*.sqlite3
+*.log
+
+# --- Derleme / paketleme çıktıları ---
+build/
+dist/
+*.spec
+
+# --- Geçici test çıktıları ---
+# reports/ altındaki ölçüm JSON'ları ve STRES_RAPORU.md bilerek sürümlenir (karşılaştırma tabanı).
+reports/*.prof
+reports/tmp*/
+tmp/
+*.tmp
+
+# --- İşletim sistemi / editör ---
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

@@ -1,0 +1,34 @@
+<article class="product">
+  <header>
+    <div class="product-name">
+      <span class="eyebrow" lang="en">{{ product.brand }}</span>
+      <h2>{{ product.title }}</h2>
+      {% if product.reference %}<span class="muted small">{{ product.reference }}</span>{% endif %}
+    </div>
+    <div class="product-summary">
+      {% if product.best %}
+      <span class="best-price">{{ product.best_kurus|price }}</span>
+      <span class="small muted">{% if product.same_price %}Tüm satıcılarda aynı fiyat{% else %}{{ product.best.site }}{% endif %}</span>
+      {% if product.spread_percent %}<span class="small spread">Satıcılar arasında %{{ '%.1f'|format(product.spread_percent)|replace('.', ',') }} fark</span>{% endif %}
+      {% if product.best_official and product.best_official.price_kurus != product.best_kurus %}
+      <span class="small official-best">Resmi satıcıda {{ product.best_official.price_kurus|price }}</span>
+      {% elif not product.best_official %}
+      <span class="small warn">Resmi satıcıda bulunamadı</span>
+      {% endif %}
+      {% elif product.offers|selectattr('price_kurus')|list %}
+      <span class="stock-out">Stokta yok</span>
+      <span class="small muted">Son görülen fiyatlar aşağıda</span>
+      {% else %}
+      <span class="small muted">Fiyat ve stok için siteye bakın</span>
+      {% endif %}
+    </div>
+  </header>
+  <table class="offers">
+    <thead>
+      <tr><th scope="col">Satıcı</th><th scope="col">Stok</th><th scope="col" class="num">Fiyat</th><th scope="col"><span hidden>Bağlantı</span></th></tr>
+    </thead>
+    <tbody>
+      {% for offer in product.offers %}{% include "_offer.html" %}{% endfor %}
+    </tbody>
+  </table>
+</article>

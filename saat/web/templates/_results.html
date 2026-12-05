@@ -1,0 +1,67 @@
+{% set status_labels = {'waiting': 'Sırada', 'searching': 'Aranıyor', 'done': 'Tamam', 'partial': 'Kısmi', 'blocked': 'Fiyat okunamadı', 'error': 'Hata'} %}
+<div id="results" {% if running %}hx-get="/arastirma/{{ search.id }}/sonuclar" hx-trigger="every 1s" hx-swap="outerHTML"{% endif %}>
+  <div class="status">
+    {% if running %}
+    <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="{{ sites|length }}" aria-valuenow="{{ sites_finished }}">
+      <span style="width: {{ (sites_finished / (sites|length or 1) * 100)|round }}%"></span>
+    </div>
+    <p>{{ sites_finished }}/{{ sites|length }} satıcı tarandı. Sonuçlar geldikçe görünüyor.</p>
+    {% elif run %}
+    <p>Son kontrol {{ (run.finished_at or run.started_at)|localtime }}{% if run_count > 1 %} · {{ run_count }} tarama{% endif %}</p>
+    {% endif %}
+    {% if sites %}
+    <details class="site-status">
+      <summary>Satıcı durumu</summary>
+      <ul>
+        {% for site in sites %}
+        <li class="chip chip-{{ site.status }}" {% if site.note %}title="{{ site.note }}"{% endif %}>{{ site.name }}: {{ status_labels.get(site.status, site.status) }}</li>
+        {% endfor %}
+      </ul>
+    </details>
+    {% endif %}
+    {% if run and run.status == 'interrupted' %}<p class="notice">Son tarama yarım kaldı. Fiyatları yenileyebilirsin.</p>{% endif %}
+    {% if shown_run and run and shown_run.id != run.id and not running %}
+    <p class="notice">Son taramada fiyat okunamadı; {{ (shown_run.finished_at or shown_run.started_at)|localtime }} tarihli sonuçlar gösteriliyor.</p>
+    {% endif %}
+  </div>
+
+  <div class="products">
+    {% for product in products %}{% include "_product.html" %}{% endfor %}
+  </div>
+
+  {% if not running and not target_available %}
+  <section class="unavailable-note">
+    {% if products %}
+    <h2>Bu model şu an stokta görünmüyor</h2>
+    <p class="muted small">Okuyabildiğimiz satıcılarda stokta fiyatı bulunmadı.</p>
+    {% else %}
+    <h2>Bu model okuyabildiğimiz satıcı listelerinde yok</h2>
+    <p class="muted small">Bu, hiç satılmadığı anlamına gelmez. Satıcılar stoğu biten ürünleri listelerinden çıkarabiliyor ve bazı siteler otomatik okumaya kapalı.</p>
+    {% endif %}
+    <div class="manual-links">
+      <span class="small muted">Kendi tarayıcında ara:</span>
+      {% for link in manual_links %}<a class="link-chip" href="{{ link.url }}" target="_blank" rel="noopener">{{ link.name }} ↗</a>{% endfor %}
+    </div>
+  </section>
+  {% endif %}
+
+  {% if nearest %}
+  <section class="nearest">
+    <h2>Stokta olan en yakın {{ nearest[0].brand }} modelleri</h2>
+    <p class="muted small">Model kodu aradığın saate en yakın olanlar. Görünüm veya özellik karşılaştırması yapılmadı, satın almadan önce kontrol et.</p>
+    <div class="products">
+      {% for product in nearest %}{% include "_product.html" %}{% endfor %}
+    </div>
+  </section>
+  {% endif %}
+
+  {% if not running %}
+  <section id="similar" class="similar similar-prompt">
+    <div>
+      <h2>Benzer saatler görmek ister misin?</h2>
+      <p class="muted small">Bu saate stil olarak yakın, başka markalardan modeller önerebilirim.</p>
+    </div>
+    <button type="button" class="secondary" hx-get="/arastirma/{{ search.id }}/benzer" hx-target="#similar" hx-swap="outerHTML">Evet, göster</button>
+  </section>
+  {% endif %}
+</div>

@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Arşiv · Saat Karşılaştırma{% endblock %}
+{% block content %}
+<section class="page-head">
+  <h1>Arşiv</h1>
+  <p>Araştırdığın her saat sen silene kadar burada kalır. Birini açıp fiyatlarını yenileyebilirsin.</p>
+</section>
+{% if entries %}
+<div class="archive-grid">
+  {% for entry in entries %}{% include "_archive_card.html" %}{% endfor %}
+</div>
+{% else %}
+<p class="empty">Henüz araştırma yok. <a href="/">İlk saatini ara.</a></p>
+{% endif %}
+{% endblock %}

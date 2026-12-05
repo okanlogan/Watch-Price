@@ -1,0 +1,19 @@
+<article class="archive-card">
+  <a class="archive-link" href="/arastirma/{{ entry.id }}">
+    <span class="eyebrow" lang="en">{{ entry.brand or 'Saat' }}</span>
+    <strong>{{ entry.query }}</strong>
+    {% if entry.best_kurus %}
+    <span class="archive-price">{{ entry.best_kurus|price }}’den başlıyor</span>
+    {% else %}
+    <span class="archive-price muted">Fiyat bulunamadı</span>
+    {% endif %}
+    <span class="muted small">{{ entry.models }} model · {{ entry.sellers }} satıcı · {{ entry.updated_at|localtime }}</span>
+  </a>
+  <details class="delete">
+    <summary aria-label="{{ entry.query }} araştırmasını sil">Sil</summary>
+    <div class="delete-confirm">
+      <span class="small">Bu araştırma silinsin mi?</span>
+      <button type="button" class="danger" hx-post="/arastirma/{{ entry.id }}/sil" hx-target="closest .archive-card" hx-swap="delete">Evet, sil</button>
+    </div>
+  </details>
+</article>

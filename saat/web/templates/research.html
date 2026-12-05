@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}{{ search.query }} · Saat Karşılaştırma{% endblock %}
+{% block content %}
+<section class="page-head research-head">
+  <div>
+    <a class="back" href="/arsiv">← Arşiv</a>
+    <h1>{{ search.query }}</h1>
+    {% if query.corrected %}<p class="notice">“{{ search.query }}” yazdın; <strong>{{ query.corrected }}</strong> olarak aradık.</p>{% endif %}
+  </div>
+  <div class="research-actions">
+    <form method="post" action="/arastirma/{{ search.id }}/yenile">
+      <button type="submit" class="secondary">Fiyatları yenile</button>
+    </form>
+    <details class="delete">
+      <summary>Sil</summary>
+      <form class="delete-confirm" method="post" action="/arastirma/{{ search.id }}/sil">
+        <span class="small">Bu araştırma silinsin mi?</span>
+        <button type="submit" class="danger">Evet, sil</button>
+      </form>
+    </details>
+  </div>
+</section>
+{% include "_results.html" %}
+<section class="new-search">
+  <h2>Başka bir saat araştır</h2>
+  {% include "_searchbox.html" %}
+</section>
+{% endblock %}

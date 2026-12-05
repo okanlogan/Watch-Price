@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Satıcılar · Saat Karşılaştırma{% endblock %}
+{% block content %}
+<section class="page-head">
+  <h1>Satıcılar ve kanıtlar</h1>
+  <p>Bir satıcı yalnızca markanın kendi listesinde görünüyorsa "Resmi satıcı" olarak işaretlenir. "Resmi satıcı doğrulanmadı", kanıt bulamadığımız anlamına gelir; yetkisiz olduğunu göstermez. Bu liste Türkiye'deki her satıcıyı kapsamaz.</p>
+</section>
+<div class="seller-list">
+  {% for site in sites %}
+  {% set info = state.get(site.key) %}
+  <article class="seller">
+    <div>
+      <h2><a href="{{ site.home }}" target="_blank" rel="noopener">{{ site.name }} ↗</a></h2>
+      <p class="muted small">{{ site.default_note }}</p>
+      {% if site.brands %}
+      <ul class="evidence">
+        {% for brand, evidence in site.brands.items() %}
+        <li><span class="evidence-brand">{{ brand|brand }}</span> <a class="badge badge-{{ evidence.tier }}" href="{{ evidence.url }}" target="_blank" rel="noopener">{{ trust_labels[evidence.tier] }}</a></li>
+        {% endfor %}
+      </ul>
+      {% endif %}
+    </div>
+    <div class="seller-state small muted">
+      {% if info and info.url_count %}{{ '{:,}'.format(info.url_count)|replace(',', '.') }} ürün{% else %}Liste yok{% endif %}
+      {% if info and info.error %}<br>{{ 'Liste güncellenemiyor' if info.error == 'blocked' else 'Son yenileme başarısız' }}{% endif %}
+    </div>
+  </article>
+  {% endfor %}
+</div>
+{% endblock %}

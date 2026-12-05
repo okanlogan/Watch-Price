@@ -1,0 +1,81 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+# Aynı dal/PR için yeni bir çalıştırma başlarsa eskisi iptal edilir.
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  # Gerçek taşıyıcılar yalnızca yerel sahte sunuculara (127.0.0.1, *.test) bağlanabilir.
+  # Bkz. saat/scraper/transport.py: guard_live(). CI asla gerçek satıcı sitelerine istek atmaz.
+  MOCK_SCRAPER: "true"
+  PYTHONUTF8: "1"
+  PYTHONDONTWRITEBYTECODE: "1"
+  PIP_DISABLE_PIP_VERSION_CHECK: "1"
+
+jobs:
+  test:
+    name: ${{ matrix.os }} / Python ${{ matrix.python }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest   # Asıl hedef platform (masaüstü uygulaması)
+            python: "3.14"
+          - os: ubuntu-latest
+            python: "3.14"
+          - os: ubuntu-latest    # Desteklenen en eski sürüm
+            python: "3.10"
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+          cache-dependency-path: requirements-test.txt
+
+      - name: Bağımlılıkları kur
+        run: python -m pip install -r requirements-test.txt
+
+      - name: Birim + entegrasyon testleri
+        timeout-minutes: 5
+        env:
+          SAAT_DATA_DIR: ${{ runner.temp }}/saat-data
+        run: python -m unittest discover -s tests -t . -v
+
+      - name: Kaos testleri (20 senaryo, sahte sunucular)
+        timeout-minutes: 5
+        env:
+          SAAT_DATA_DIR: ${{ runner.temp }}/saat-data
+        run: python -m stress.chaos_test --out ${{ runner.temp }}/chaos.json
+
+      - name: Stres testi (240 referans x 12 satıcı, gerçek katalog, soak)
+        timeout-minutes: 8
+        env:
+          SAAT_DATA_DIR: ${{ runner.temp }}/saat-data
+        run: >-
+          python -m stress.stress_test --refs 240 --retailers 12 --real-catalog
+          --no-tracemalloc --soak 3 --out ${{ runner.temp }}/stress.json
+
+      - name: Raporları yükle
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: reports-${{ matrix.os }}-py${{ matrix.python }}
+          path: |
+            ${{ runner.temp }}/chaos.json
+            ${{ runner.temp }}/stress.json
+          if-no-files-found: ignore
+          retention-days: 14

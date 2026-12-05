@@ -1,0 +1,182 @@
+{
+  "config": {
+    "refs": 240,
+    "retailers": 12,
+    "seed": 7,
+    "global_concurrency": 32,
+    "per_host_concurrency": 4,
+    "min_delay_s": 0.002,
+    "transport": "stdlib",
+    "active_search_limit": "sinirsiz",
+    "db_connections": "arama-basina",
+    "real_catalog_rows": 104388,
+    "tracemalloc": false,
+    "python": "3.13.18",
+    "carried_offers": 1701
+  },
+  "rss_start_mb": 57.0,
+  "catalog": {
+    "seconds": 0.25,
+    "results": {
+      "r00": "done",
+      "r01": "done",
+      "r02": "done",
+      "r03": "done",
+      "r04": "done",
+      "r05": "done",
+      "r06": "done",
+      "r07": "done",
+      "r08": "done",
+      "r09": "done",
+      "r10": "done",
+      "r11": "done"
+    }
+  },
+  "rounds": [
+    {
+      "round": "1-soguk",
+      "searches": 240,
+      "crashed": 0,
+      "errors": [],
+      "found_pct": 100.0,
+      "seller_count_exact_pct": 100.0,
+      "best_price_exact_pct": 100.0,
+      "wrong_prices_written": 0,
+      "search_latency_s": {
+        "p50": 1.615,
+        "p95": 2.033,
+        "p99": 2.046,
+        "max": 2.049,
+        "mean": 1.626
+      },
+      "wall_s": 2.146,
+      "cpu_s": 1.92,
+      "cpu_util_pct": 89.5,
+      "rss_peak_mb": 185.3,
+      "rss_end_mb": 185.3,
+      "loop_lag_ms": {
+        "p50": 3.7,
+        "p99": 1126.52,
+        "max": 1126.52
+      },
+      "network_requests": 1701,
+      "throughput_searches_per_s": 111.8,
+      "submitted_concurrently": 240,
+      "active_search_peak": 240,
+      "rss_after_gc_mb": 185.3
+    },
+    {
+      "round": "2-sicak-onbellek",
+      "searches": 240,
+      "crashed": 0,
+      "errors": [],
+      "found_pct": 100.0,
+      "seller_count_exact_pct": 100.0,
+      "best_price_exact_pct": 100.0,
+      "wrong_prices_written": 0,
+      "search_latency_s": {
+        "p50": 1.459,
+        "p95": 1.472,
+        "p99": 1.474,
+        "max": 1.475,
+        "mean": 1.458
+      },
+      "wall_s": 1.599,
+      "cpu_s": 1.47,
+      "cpu_util_pct": 91.9,
+      "rss_peak_mb": 213.6,
+      "rss_end_mb": 213.6,
+      "loop_lag_ms": {
+        "p50": 1384.03,
+        "p99": 1384.03,
+        "max": 1384.03
+      },
+      "network_requests": 0,
+      "throughput_searches_per_s": 150.1,
+      "submitted_concurrently": 240,
+      "active_search_peak": 240,
+      "rss_after_gc_mb": 213.6
+    },
+    {
+      "round": "3-yenile-onbelleksiz",
+      "searches": 240,
+      "crashed": 0,
+      "errors": [],
+      "found_pct": 100.0,
+      "seller_count_exact_pct": 100.0,
+      "best_price_exact_pct": 100.0,
+      "wrong_prices_written": 0,
+      "search_latency_s": {
+        "p50": 1.626,
+        "p95": 2.078,
+        "p99": 2.091,
+        "max": 2.094,
+        "mean": 1.617
+      },
+      "wall_s": 2.184,
+      "cpu_s": 2.03,
+      "cpu_util_pct": 92.9,
+      "rss_peak_mb": 214.0,
+      "rss_end_mb": 214.0,
+      "loop_lag_ms": {
+        "p50": 5.92,
+        "p99": 983.78,
+        "max": 983.78
+      },
+      "network_requests": 1701,
+      "throughput_searches_per_s": 109.9,
+      "submitted_concurrently": 240,
+      "active_search_peak": 240,
+      "rss_after_gc_mb": 214.0
+    }
+  ],
+  "memory": {
+    "py_heap_peak_mb": null,
+    "py_heap_end_mb": null
+  },
+  "scraper": {
+    "requests": 3426,
+    "retries": 0,
+    "cache_hits": 0,
+    "coalesced": 0,
+    "blocked_hosts": [],
+    "status": {
+      "200": 3426
+    },
+    "peak_inflight": 32,
+    "latency_ms": {
+      "p50": 16.83,
+      "p95": 28.79,
+      "p99": 959.06,
+      "max": 1100.38
+    },
+    "cache_entries": 1713,
+    "cache_mb": 2.72
+  },
+  "server": {
+    "requests_total": 3426,
+    "peak_concurrent_per_host_max": 4
+  },
+  "db": {
+    "integrity": "ok",
+    "foreign_key_errors": 0,
+    "orphan_offers": 0,
+    "bad_prices": 0,
+    "running_runs": 0,
+    "unfinished_sites": 0,
+    "offers": 5103,
+    "size_mb": 40.88
+  },
+  "rss_end_mb": 214.2,
+  "verdict": {
+    "cokme_yok": true,
+    "yanlis_fiyat_yazilmadi": true,
+    "en_dusuk_fiyat_dogru_100": true,
+    "satici_sayisi_dogru_100": true,
+    "site_basi_eszamanlilik_siniri": true,
+    "genel_eszamanlilik_siniri": true,
+    "db_butunluk": true,
+    "onbellek_sicak_turda_ag_istegi_yok": true,
+    "gecti": true
+  }
+}

@@ -1,0 +1,7 @@
+{% if ready < total %}
+<p id="catalog-status" class="catalog-status" hx-get="/katalog-durumu" hx-trigger="every 3s" hx-swap="outerHTML">
+  <span class="pulse" aria-hidden="true"></span>Satıcı listeleri hazırlanıyor ({{ ready }}/{{ total }}). Bu sırada arama yapabilirsin, biraz uzun sürebilir.
+</p>
+{% else %}
+<p id="catalog-status" hidden></p>
+{% endif %}

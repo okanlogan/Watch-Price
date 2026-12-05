@@ -1,0 +1,62 @@
+{
+  "catalog_rows": 104388,
+  "seed_s": 1.233,
+  "suggestions_per_keystroke": {
+    "calls": 5,
+    "mean_ms": 66.739,
+    "p95_ms": 68.655,
+    "total_s": 0.334,
+    "per_query_ms": 3.337
+  },
+  "find_urls_all_sites": {
+    "calls": 3,
+    "mean_ms": 357.489,
+    "p95_ms": 355.19,
+    "total_s": 1.072,
+    "per_query_ms": 17.874
+  },
+  "nearest_urls": {
+    "calls": 3,
+    "mean_ms": 23.68,
+    "p95_ms": 23.645,
+    "total_s": 0.071
+  },
+  "count_sellers": {
+    "calls": 10,
+    "mean_ms": 0.367,
+    "p95_ms": 0.442,
+    "total_s": 0.004
+  },
+  "archive_page": {
+    "calls": 3,
+    "mean_ms": 68.943,
+    "p95_ms": 69.076,
+    "total_s": 0.207,
+    "searches": 400
+  },
+  "home_recent6": {
+    "calls": 10,
+    "mean_ms": 1.06,
+    "p95_ms": 1.078,
+    "total_s": 0.011
+  },
+  "research_detail": {
+    "calls": 20,
+    "mean_ms": 0.296,
+    "p95_ms": 0.32,
+    "total_s": 0.006
+  },
+  "parse_product": {
+    "calls": 3,
+    "mean_ms": 27.809,
+    "p95_ms": 26.958,
+    "total_s": 0.083,
+    "per_page_us": 30.9
+  },
+  "compact_20k_urls": {
+    "calls": 3,
+    "mean_ms": 21.87,
+    "p95_ms": 2.145,
+    "total_s": 0.066
+  }
+}

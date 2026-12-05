@@ -1,0 +1,19 @@
+<div id="similar" class="similar">
+  {% if result %}
+  <h2>Bunları da beğenebilirsin</h2>
+  <p class="muted small">{{ result.label }}. Öneriler stil benzerliğine göre elle hazırlandı; birini seçince fiyatları karşılaştırılır.</p>
+  <div class="similar-grid">
+    {% for item in result['items'] %}
+    <form class="similar-card" method="post" action="/ara">
+      <input type="hidden" name="q" value="{{ item.name }}">
+      <strong>{{ item.name }}</strong>
+      <span class="small muted">{{ item.why }}</span>
+      <span class="small {{ 'muted' if item.sellers else 'warn' }}">{% if item.sellers %}{{ item.sellers }} satıcının listesinde{% else %}Satıcı listelerinde görünmüyor{% endif %}</span>
+      <button type="submit" class="secondary">Karşılaştır</button>
+    </form>
+    {% endfor %}
+  </div>
+  {% else %}
+  <p class="muted">Bu saat için henüz hazır bir öneri listem yok.</p>
+  {% endif %}
+</div>

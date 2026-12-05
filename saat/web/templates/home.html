@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <h1>Almak istediğin saati yaz.</h1>
+  <p>{{ site_count }} satıcıda fiyatını karşılaştırır, kimin resmi satıcı olduğunu yanına yazarız.</p>
+  {% include "_searchbox.html" %}
+  <div hx-get="/katalog-durumu" hx-trigger="load" hx-swap="innerHTML"></div>
+</section>
+
+{% if recent %}
+<section>
+  <div class="section-head">
+    <h2>Önceki araştırmaların</h2>
+    {% if total > recent|length %}<a href="/arsiv">Tümünü gör ({{ total }})</a>{% endif %}
+  </div>
+  <div class="archive-grid">
+    {% for entry in recent %}{% include "_archive_card.html" %}{% endfor %}
+  </div>
+</section>
+{% endif %}
+{% endblock %}

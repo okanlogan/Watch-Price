@@ -1,0 +1,222 @@
+{
+  "config": {
+    "refs": 240,
+    "retailers": 12,
+    "seed": 7,
+    "global_concurrency": 32,
+    "per_host_concurrency": 4,
+    "min_delay_s": 0.002,
+    "transport": "stdlib",
+    "active_search_limit": "sinirsiz",
+    "db_connections": "paylasimli",
+    "real_catalog_rows": 0,
+    "tracemalloc": true,
+    "python": "3.13.18",
+    "carried_offers": 1701
+  },
+  "rss_start_mb": 28.3,
+  "catalog": {
+    "seconds": 0.048,
+    "results": {
+      "r00": "done",
+      "r01": "done",
+      "r02": "done",
+      "r03": "done",
+      "r04": "done",
+      "r05": "done",
+      "r06": "done",
+      "r07": "done",
+      "r08": "done",
+      "r09": "done",
+      "r10": "done",
+      "r11": "done"
+    }
+  },
+  "rounds": [
+    {
+      "round": "1-soguk",
+      "searches": 240,
+      "crashed": 0,
+      "errors": [],
+      "found_pct": 100.0,
+      "seller_count_exact_pct": 100.0,
+      "best_price_exact_pct": 100.0,
+      "wrong_prices_written": 0,
+      "search_latency_s": {
+        "p50": 3.523,
+        "p95": 5.358,
+        "p99": 5.405,
+        "max": 5.409,
+        "mean": 3.518
+      },
+      "wall_s": 5.562,
+      "cpu_s": 5.41,
+      "cpu_util_pct": 97.3,
+      "rss_peak_mb": 57.3,
+      "rss_end_mb": 57.3,
+      "loop_lag_ms": {
+        "p50": 28.75,
+        "p99": 1324.6,
+        "max": 1324.6
+      },
+      "network_requests": 1701,
+      "throughput_searches_per_s": 43.2,
+      "submitted_concurrently": 240,
+      "active_search_peak": 240,
+      "rss_after_gc_mb": 58.3
+    },
+    {
+      "round": "2-sicak-onbellek",
+      "searches": 240,
+      "crashed": 0,
+      "errors": [],
+      "found_pct": 100.0,
+      "seller_count_exact_pct": 100.0,
+      "best_price_exact_pct": 100.0,
+      "wrong_prices_written": 0,
+      "search_latency_s": {
+        "p50": 1.663,
+        "p95": 1.81,
+        "p99": 1.822,
+        "max": 1.825,
+        "mean": 1.667
+      },
+      "wall_s": 1.997,
+      "cpu_s": 1.88,
+      "cpu_util_pct": 94.2,
+      "rss_peak_mb": 60.4,
+      "rss_end_mb": 60.4,
+      "loop_lag_ms": {
+        "p50": 1458.59,
+        "p99": 1458.59,
+        "max": 1458.59
+      },
+      "network_requests": 0,
+      "throughput_searches_per_s": 120.2,
+      "submitted_concurrently": 240,
+      "active_search_peak": 240,
+      "rss_after_gc_mb": 60.4
+    },
+    {
+      "round": "3-yenile-onbelleksiz",
+      "searches": 240,
+      "crashed": 0,
+      "errors": [],
+      "found_pct": 100.0,
+      "seller_count_exact_pct": 100.0,
+      "best_price_exact_pct": 100.0,
+      "wrong_prices_written": 0,
+      "search_latency_s": {
+        "p50": 3.768,
+        "p95": 5.758,
+        "p99": 5.806,
+        "max": 5.812,
+        "mean": 3.799
+      },
+      "wall_s": 5.978,
+      "cpu_s": 5.77,
+      "cpu_util_pct": 96.5,
+      "rss_peak_mb": 61.4,
+      "rss_end_mb": 61.4,
+      "loop_lag_ms": {
+        "p50": 26.66,
+        "p99": 1381.86,
+        "max": 1381.86
+      },
+      "network_requests": 1701,
+      "throughput_searches_per_s": 40.1,
+      "submitted_concurrently": 240,
+      "active_search_peak": 240,
+      "rss_after_gc_mb": 62.3
+    }
+  ],
+  "memory": {
+    "py_heap_peak_mb": 13.9,
+    "py_heap_end_mb": 4.3
+  },
+  "scraper": {
+    "requests": 3426,
+    "retries": 0,
+    "cache_hits": 0,
+    "coalesced": 0,
+    "blocked_hosts": [],
+    "status": {
+      "200": 3426
+    },
+    "peak_inflight": 32,
+    "latency_ms": {
+      "p50": 71.06,
+      "p95": 99.7,
+      "p99": 1276.62,
+      "max": 1318.27
+    },
+    "cache_entries": 1713,
+    "cache_mb": 2.72
+  },
+  "server": {
+    "requests_total": 3426,
+    "peak_concurrent_per_host_max": 4
+  },
+  "db": {
+    "integrity": "ok",
+    "foreign_key_errors": 0,
+    "orphan_offers": 0,
+    "bad_prices": 0,
+    "running_runs": 0,
+    "unfinished_sites": 0,
+    "offers": 5103,
+    "size_mb": 3.04
+  },
+  "rss_end_mb": 62.6,
+  "profile_tottime": [
+    "         4924281 function calls (4900263 primitive calls) in 13.542 seconds",
+    "",
+    "   Ordered by: internal time",
+    "   List reduced from 493 to 30 due to restriction <30>",
+    "",
+    "   ncalls  tottime  percall  cumtime  percall filename:lineno(function)",
+    "    59845    1.843    0.000    1.843    0.000 {method 'execute' of 'sqlite3.Connection' objects}",
+    "    24543    0.631    0.000    0.631    0.000 {method '__exit__' of 'sqlite3.Connection' objects}",
+    "     1109    0.487    0.000   13.574    0.012 /usr/local/lib/python3.13/asyncio/base_events.py:1981(_run_once)",
+    "    17010    0.461    0.000    3.111    0.000 /home/claude/u/saat-karsilastirma-unified/saat/scraper/transport.py:95(_get_once)",
+    "    20412    0.291    0.000    0.393    0.000 /usr/local/lib/python3.13/asyncio/streams.py:574(readuntil)",
+    "   127078    0.259    0.000    0.259    0.000 {method 'search' of 're.Pattern' objects}",
+    "     6740    0.204    0.000    0.385    0.000 /usr/local/lib/python3.13/urllib/parse.py:471(urlsplit)",
+    "   145443    0.177    0.000    0.177    0.000 {method 'get' of 'dict' objects}",
+    "    74414    0.176    0.000    0.176    0.000 {method 'popleft' of 'collections.deque' objects}",
+    "     3402    0.171    0.000    0.992    0.000 /home/claude/u/saat-karsilastirma-unified/saat/core/productpage.py:140(parse_product)",
+    "    29090    0.167    0.000    9.859    0.000 /home/claude/u/saat-karsilastirma-unified/saat/service/search.py:134(_first_pass)",
+    "      720    0.165    0.000    1.006    0.001 /home/claude/u/saat-karsilastirma-unified/saat/service/archive.py:46(search_detail)",
+    "    23852    0.162    0.000    3.864    0.000 /home/claude/u/saat-karsilastirma-unified/saat/scraper/client.py:296(_send)",
+    "    10800    0.147    0.000    0.147    0.000 {method 'fetchall' of 'sqlite3.Cursor' objects}",
+    "     1440    0.143    0.000    0.286    0.000 /home/claude/u/saat-karsilastirma-unified/saat/core/compare.py:112(group_offers)",
+    "    67610    0.138    0.000   12.617    0.000 {method 'run' of '_contextvars.Context' objects}",
+    "    67610    0.137    0.000   12.754    0.000 /usr/local/lib/python3.13/asyncio/events.py:87(_run)",
+    "     3402    0.136    0.000    0.220    0.000 /home/claude/u/saat-karsilastirma-unified/saat/core/textnorm.py:36(parse_price_kurus)",
+    "     3402    0.132    0.000    0.132    0.000 {method 'connect' of '_socket.socket' objects}",
+    "    74850    0.128    0.000    0.128    0.000 {method 'append' of 'list' objects}",
+    "    60432    0.128    0.000    0.254    0.000 /usr/local/lib/python3.13/asyncio/base_events.py:853(_call_soon)",
+    "    29090    0.127    0.000    6.967    0.000 /home/claude/u/saat-karsilastirma-unified/saat/service/search.py:97(_scan_urls)",
+    "      720    0.126    0.000    1.267    0.002 /home/claude/u/saat-karsilastirma-unified/stress/harness.py:119(check_against_truth)",
+    "    17010    0.124    0.000    3.281    0.000 /home/claude/u/saat-karsilastirma-unified/saat/scraper/transport.py:85(get)",
+    "   382345    0.124    0.000    0.124    0.000 {built-in method builtins.isinstance}",
+    "     3402    0.115    0.000    0.115    0.000 /usr/local/lib/python3.13/json/encoder.py:207(iterencode)",
+    "     5823    0.114    0.000    0.114    0.000 {method 'executemany' of 'sqlite3.Connection' objects}",
+    "    23852    0.113    0.000    4.520    0.000 /home/claude/u/saat-karsilastirma-unified/saat/scraper/client.py:109(get_text)",
+    "   115192    0.104    0.000    0.477    0.000 /usr/local/lib/python3.13/re/__init__.py:174(search)",
+    "    60914    0.093    0.000    0.093    0.000 {method 'strip' of 'str' objects}",
+    "",
+    ""
+  ],
+  "verdict": {
+    "cokme_yok": true,
+    "yanlis_fiyat_yazilmadi": true,
+    "en_dusuk_fiyat_dogru_100": true,
+    "satici_sayisi_dogru_100": true,
+    "site_basi_eszamanlilik_siniri": true,
+    "genel_eszamanlilik_siniri": true,
+    "db_butunluk": true,
+    "onbellek_sicak_turda_ag_istegi_yok": true,
+    "gecti": true
+  }
+}
