@@ -6,7 +6,7 @@
     {
       "scenario": "eksik_fiyat",
       "description": "Ürünlerin yarısında fiyat etiketi yok",
-      "seconds": 0.35,
+      "seconds": 0.43,
       "passed": true,
       "checks": {
         "cokme_yok": true,
@@ -52,7 +52,7 @@
           "200": 157
         }
       },
-      "search_latency_p95_s": 0.294,
+      "search_latency_p95_s": 0.369,
       "integrity": {
         "integrity": "ok",
         "foreign_key_errors": 0,
@@ -65,7 +65,7 @@
     {
       "scenario": "sablon_microdata",
       "description": "JSON-LD kaldırıldı, fiyat microdata'da",
-      "seconds": 0.4,
+      "seconds": 0.43,
       "passed": true,
       "checks": {
         "cokme_yok": true,
@@ -110,7 +110,7 @@
           "200": 157
         }
       },
-      "search_latency_p95_s": 0.343,
+      "search_latency_p95_s": 0.369,
       "integrity": {
         "integrity": "ok",
         "foreign_key_errors": 0,
@@ -123,7 +123,7 @@
     {
       "scenario": "sablon_opengraph",
       "description": "JSON-LD kaldırıldı, fiyat OpenGraph'ta",
-      "seconds": 0.31,
+      "seconds": 0.3,
       "passed": true,
       "checks": {
         "cokme_yok": true,
@@ -168,7 +168,7 @@
           "200": 157
         }
       },
-      "search_latency_p95_s": 0.252,
+      "search_latency_p95_s": 0.231,
       "integrity": {
         "integrity": "ok",
         "foreign_key_errors": 0,
@@ -181,7 +181,7 @@
     {
       "scenario": "sablon_tamamen_degisti",
       "description": "Yapısal veri yok (yalnız CSS sınıfı)",
-      "seconds": 0.29,
+      "seconds": 0.34,
       "passed": true,
       "checks": {
         "cokme_yok": true,
@@ -227,7 +227,7 @@
           "200": 157
         }
       },
-      "search_latency_p95_s": 0.233,
+      "search_latency_p95_s": 0.291,
       "integrity": {
         "integrity": "ok",
         "foreign_key_errors": 0,
@@ -240,7 +240,7 @@
     {
       "scenario": "bozuk_json_kurtarilabilir",
       "description": "Ersa tarzı geçersiz JSON-LD",
-      "seconds": 0.31,
+      "seconds": 0.43,
       "passed": true,
       "checks": {
         "cokme_yok": true,
@@ -285,7 +285,7 @@
           "200": 157
         }
       },
-      "search_latency_p95_s": 0.246,
+      "search_latency_p95_s": 0.368,
       "integrity": {
         "integrity": "ok",
         "foreign_key_errors": 0,
@@ -298,7 +298,7 @@
     {
       "scenario": "bozuk_json_cop",
       "description": "Yarım kesilmiş JSON-LD",
-      "seconds": 0.34,
+      "seconds": 0.45,
       "passed": true,
       "checks": {
         "cokme_yok": true,
@@ -344,7 +344,7 @@
           "200": 157
         }
       },
-      "search_latency_p95_s": 0.296,
+      "search_latency_p95_s": 0.382,
       "integrity": {
         "integrity": "ok",
         "foreign_key_errors": 0,
@@ -357,7 +357,7 @@
     {
       "scenario": "429_kisa_retry_after",
       "description": "%30 istekte 429, Retry-After 0.05 sn",
-      "seconds": 2.42,
+      "seconds": 2.43,
       "passed": true,
       "checks": {
         "cokme_yok": true,
@@ -368,18 +368,18 @@
       },
       "chaos_coverage_pct": {
         "r02": 100.0,
-        "r03": 68.0,
+        "r03": 64.0,
         "r04": 100.0,
         "r05": 52.2
       },
-      "link_only_offers": 19,
+      "link_only_offers": 20,
       "statuses": {
         "r02": {
           "done": 40
         },
         "r03": {
-          "done": 32,
-          "blocked": 8
+          "done": 31,
+          "blocked": 9
         },
         "r04": {
           "done": 40
@@ -403,11 +403,11 @@
         "retries": 30,
         "blocked_hosts": 2,
         "status": {
-          "200": 138,
+          "200": 137,
           "429": 32
         }
       },
-      "search_latency_p95_s": 2.341,
+      "search_latency_p95_s": 2.328,
       "integrity": {
         "integrity": "ok",
         "foreign_key_errors": 0,
@@ -420,7 +420,7 @@
     {
       "scenario": "429_uzun_retry_after",
       "description": "429, Retry-After 3600 sn: site bırakılmalı",
-      "seconds": 0.66,
+      "seconds": 0.74,
       "passed": true,
       "checks": {
         "cokme_yok": true,
@@ -460,7 +460,8 @@
         "429": 4
       },
       "requests_after_block": {
-        "r02": 1
+        "r02": 1,
+        "r05": 1
       },
       "catalog": {
         "r02": "done",
@@ -476,7 +477,7 @@
           "429": 4
         }
       },
-      "search_latency_p95_s": 0.55,
+      "search_latency_p95_s": 0.615,
       "integrity": {
         "integrity": "ok",
         "foreign_key_errors": 0,
@@ -489,7 +490,7 @@
     {
       "scenario": "503_firtinasi",
       "description": "%40 istekte 503",
-      "seconds": 0.85,
+      "seconds": 1.01,
       "passed": true,
       "checks": {
         "cokme_yok": true,
@@ -499,7 +500,7 @@
         "kaos_kapsama>=70": true
       },
       "chaos_coverage_pct": {
-        "r02": 92.3,
+        "r02": 96.2,
         "r03": 84.0,
         "r04": 92.3,
         "r05": 95.7
@@ -520,7 +521,7 @@
         }
       },
       "injected_faults": {
-        "503": 66
+        "503": 67
       },
       "requests_after_block": {},
       "catalog": {
@@ -530,14 +531,14 @@
         "r05": "done"
       },
       "scraper": {
-        "retries": 57,
+        "retries": 58,
         "blocked_hosts": 0,
         "status": {
-          "200": 148,
-          "503": 66
+          "200": 149,
+          "503": 67
         }
       },
-      "search_latency_p95_s": 0.809,
+      "search_latency_p95_s": 0.882,
       "integrity": {
         "integrity": "ok",
         "foreign_key_errors": 0,
@@ -550,7 +551,7 @@
     {
       "scenario": "zaman_asimi",
       "description": "%30 istekte yanıt 2 sn gecikiyor (sınır 0.4 sn)",
-      "seconds": 5.28,
+      "seconds": 5.37,
       "passed": true,
       "checks": {
         "cokme_yok": true,
@@ -598,7 +599,7 @@
           "TransportError": 37
         }
       },
-      "search_latency_p95_s": 3.29,
+      "search_latency_p95_s": 3.36,
       "integrity": {
         "integrity": "ok",
         "foreign_key_errors": 0,
@@ -611,7 +612,7 @@
     {
       "scenario": "baglanti_kopmasi",
       "description": "%30 istekte gövde yarıda kesiliyor",
-      "seconds": 0.69,
+      "seconds": 0.78,
       "passed": true,
       "checks": {
         "cokme_yok": true,
@@ -659,7 +660,7 @@
           "TransportError": 37
         }
       },
-      "search_latency_p95_s": 0.596,
+      "search_latency_p95_s": 0.648,
       "integrity": {
         "integrity": "ok",
         "foreign_key_errors": 0,
@@ -672,7 +673,7 @@
     {
       "scenario": "asiri_buyuk_govde",
       "description": "%20 istekte 9 MB gövde (sınır 8 MB)",
-      "seconds": 0.65,
+      "seconds": 0.77,
       "passed": true,
       "checks": {
         "cokme_yok": true,
@@ -720,7 +721,7 @@
           "ResponseTooLarge": 16
         }
       },
-      "search_latency_p95_s": 0.566,
+      "search_latency_p95_s": 0.704,
       "integrity": {
         "integrity": "ok",
         "foreign_key_errors": 0,
@@ -733,7 +734,7 @@
     {
       "scenario": "yanlis_para_birimi_negatif",
       "description": "USD fiyat ve negatif fiyat",
-      "seconds": 0.32,
+      "seconds": 0.42,
       "passed": true,
       "checks": {
         "cokme_yok": true,
@@ -779,7 +780,7 @@
           "200": 157
         }
       },
-      "search_latency_p95_s": 0.271,
+      "search_latency_p95_s": 0.356,
       "integrity": {
         "integrity": "ok",
         "foreign_key_errors": 0,
@@ -864,7 +865,7 @@
     {
       "scenario": "robots_500",
       "description": "robots.txt 500: hiç ürün isteği atılmamalı",
-      "seconds": 0.36,
+      "seconds": 0.38,
       "passed": true,
       "checks": {
         "cokme_yok": true,
@@ -914,7 +915,7 @@
           "200": 49
         }
       },
-      "search_latency_p95_s": 0.21,
+      "search_latency_p95_s": 0.207,
       "integrity": {
         "integrity": "ok",
         "foreign_key_errors": 0,
@@ -927,7 +928,7 @@
     {
       "scenario": "robots_urun_yasagi",
       "description": "robots.txt ürün sayfalarını yasaklıyor",
-      "seconds": 0.26,
+      "seconds": 0.28,
       "passed": true,
       "checks": {
         "cokme_yok": true,
@@ -973,7 +974,7 @@
           "200": 57
         }
       },
-      "search_latency_p95_s": 0.192,
+      "search_latency_p95_s": 0.214,
       "integrity": {
         "integrity": "ok",
         "foreign_key_errors": 0,
@@ -1048,7 +1049,7 @@
     {
       "scenario": "karma_firtina",
       "description": "Her kaos perakendecisinde farklı hata karışımı",
-      "seconds": 2.02,
+      "seconds": 2.06,
       "passed": true,
       "checks": {
         "cokme_yok": true,
@@ -1080,8 +1081,8 @@
         }
       },
       "injected_faults": {
-        "huge": 1,
         "503": 13,
+        "huge": 1,
         "reset": 13,
         "timeout": 4,
         "429": 4
@@ -1098,13 +1099,13 @@
         "blocked_hosts": 1,
         "status": {
           "200": 144,
-          "ResponseTooLarge": 1,
           "503": 13,
+          "ResponseTooLarge": 1,
           "TransportError": 17,
           "429": 4
         }
       },
-      "search_latency_p95_s": 1.221,
+      "search_latency_p95_s": 1.182,
       "integrity": {
         "integrity": "ok",
         "foreign_key_errors": 0,
@@ -1162,7 +1163,7 @@
         "running_runs": 0,
         "unfinished_sites": 0
       },
-      "offers_kept": 706,
+      "offers_kept": 712,
       "run_statuses": {
         "done": 192,
         "interrupted": 8

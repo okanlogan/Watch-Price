@@ -35,8 +35,8 @@ jobs:
             python: "3.14"
           - os: ubuntu-latest
             python: "3.14"
-          - os: ubuntu-latest    # Desteklenen en eski sürüm
-            python: "3.10"
+          - os: ubuntu-latest    # Desteklenen en eski sürüm (sabitlenmiş paketler ≥3.11 istiyor)
+            python: "3.11"
     steps:
       - uses: actions/checkout@v4
 

@@ -96,6 +96,7 @@ Her senaryoda 6 perakendeci var: 2'si temiz (kontrol), 4'üne hata enjekte edild
 | 14 | Arka plan araması `run_search` kendi `finish_run`'ına ulaşmadan patlarsa tarama sonsuza dek "running" kalıyordu | Eskimiş rota testi (`gate` parametresi) bu yolu tetikledi | `_run_in_background` son savunma hattı: hata olursa tarama `error` ile kapatılır (yeni test) | "running kalmaz" kuralı her yoldan korunuyor |
 | 15 | Kaos/stres betikleri Windows konsolunda (cp1252) `İ` yazarken çöküyordu | `python -m stress.chaos_test` | stdout/stderr UTF-8'e ayarlanıyor | Betikler her konsolda çalışıyor |
 | 16 | Testlerin gerçek siteye gitmesini engelleyen zorunlu bir kilit yoktu | Denetim | `MOCK_SCRAPER=true` → `guard_live()` yerel olmayan adresi (yönlendirmeler dahil) reddeder; CI'da açık (3 yeni test) | CI gerçek satıcılara istek atamaz |
+| 17 | Devre kesici ayakta olan siteye açılıyordu: yeniden denemeleri uzun süren başarısız adresler sona yığılınca "üst üste 3 hata" sayılıyor, sıradaki tüm ürünler "yanıt vermiyor" alıyordu | CI (Ubuntu) `503_firtinasi`: r03 kapsama 64 % (< 70); yerelde 8 çalıştırmanın 3'ünde devre açıldı, 68 %'e kadar düştü | Adres denenirken siteden başarılı yanıt geldiyse (`_Host.last_ok`) o hata devre sayacına eklenmez (yeni test) | 15 çalıştırmada devre hiç açılmadı, r03 sabit 84 %; gerçekten çökmüş sitede davranış aynı |
 
 ### Önce / sonra (aynı ölçüm ayarı)
 
@@ -142,7 +143,7 @@ Gerçek katalogla eski davranış (arama başına bağlantı, sınırsız) ve ye
 
 | Paket | Sonuç |
 |---|---|
-| Birim + entegrasyon | 75/75 geçti |
+| Birim + entegrasyon | 76/76 geçti |
 | Kaos | 20/20 senaryo geçti (`reports/chaos.json`) |
 | Stres 240 ref × 12 satıcı, gerçek katalog (104 bin adres), soak 8 | Tüm hükümler geçti (`reports/stress_final.json`) |
 

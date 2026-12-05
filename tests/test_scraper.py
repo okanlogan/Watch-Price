@@ -201,6 +201,25 @@ class ClientTest(unittest.TestCase):
 
         run(scenario())
 
+    def test_circuit_stays_closed_while_site_keeps_answering(self):
+        """Yavaş yeniden denenen başarısız adresler sona yığılsa da site ayaktaysa devre açılmaz."""
+        def handler(url):
+            path = path_of(url)
+            if path == "/robots.txt":
+                return ROBOTS_OK
+            return Response(503) if path.startswith("/bad") else Response(200, "ok")
+
+        async def scenario():
+            scraper = scraper_for(handler, retries=2, backoff_base=0.03, backoff_max=0.05,
+                                  per_host_concurrency=4, circuit_threshold=2, circuit_cooldown=60)
+            urls = [f"https://x.test/bad{i}" for i in range(3)] + [f"https://x.test/ok{i}" for i in range(6)]
+            results = await asyncio.gather(*(scraper.get_text(u) for u in urls), return_exceptions=True)
+            self.assertTrue(all(isinstance(r, FetchError) for r in results[:3]), results[:3])
+            self.assertEqual(results[3:], ["ok"] * 6)  # Devre açılsaydı bunlar "yanıt vermiyor" alırdı
+            self.assertEqual(await scraper.get_text("https://x.test/ok-later"), "ok")
+
+        run(scenario())
+
     def test_huge_body_is_rejected_without_retry(self):
         def handler(url):
             return ROBOTS_OK if path_of(url) == "/robots.txt" else Response(200, "x" * 5000)

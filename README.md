@@ -1,5 +1,7 @@
 # Saat Karşılaştırma (birleşik sürüm)
 
+[![CI](https://github.com/okanlogan/saat-karsilastirma/actions/workflows/ci.yml/badge.svg)](https://github.com/okanlogan/saat-karsilastirma/actions/workflows/ci.yml)
+
 Yazdığın saati Türk saat satıcılarının sitelerinde arayan, aynı modeli satıcılar arasında model koduyla
 eşleştiren, fiyatları karşılaştıran ve her satıcının orijinal sattığına dair kanıtı gösteren Windows
 masaüstü uygulaması. Araştırdığın her saat arşivde kalır.
@@ -33,7 +35,7 @@ saat-karsilastirma-unified/
 │   ├── web/             FastAPI rotaları, Jinja şablonları, CSS/HTMX
 │   ├── desktop.py       WebView2 penceresi
 │   └── data/            Uygulamayla gelen katalog
-├── tests/               71 test + sahte perakendeci sunucusu (mockshop.py)
+├── tests/               76 test + sahte perakendeci sunucusu (mockshop.py)
 ├── stress/              Stres testi, kaos testi, sıcak nokta ölçümü
 ├── tools/               satici_denetle.py
 ├── packaging/           İkon, katalog paketleyici
@@ -62,6 +64,8 @@ Kullanıcının saati ─► sorgu çözümleme (marka düzeltme, kod/ad ayrım�
 ## Testler
 
 ```bash
+python -m venv .venv && .venv/Scripts/python -m pip install -r requirements-test.txt   # Linux/macOS: .venv/bin
+export MOCK_SCRAPER=true    # PowerShell: $env:MOCK_SCRAPER = "true"
 python -m unittest discover -s tests -t . -v
 python -m stress.chaos_test --out reports/chaos.json
 python -m stress.stress_test --refs 240 --retailers 12 --real-catalog --no-tracemalloc --soak 8
@@ -70,7 +74,11 @@ python -m stress.profile_hotspots
 
 veya Windows'ta `testleri_calistir.bat`. Stres ve kaos testleri gerçek sitelere **hiç istek atmaz**; her
 sahte perakendeci ayrı bir portta gerçek bir HTTP sunucusudur, böylece site başına hız sınırı ve
-eşzamanlılık gerçekten sınanır.
+eşzamanlılık gerçekten sınanır. `MOCK_SCRAPER=true` bunu zorlar: gerçek taşıyıcılar yerel olmayan her
+adresi (yönlendirmeler dahil) reddeder.
+
+Her push ve `main`'e açılan her PR'da GitHub Actions (`.github/workflows/ci.yml`) aynı üç paketi Windows
+(Python 3.14) ve Ubuntu (Python 3.14 ve 3.11) üzerinde çalıştırır. Kullanılabilir ayarlar: `.env.example`.
 
 ## Birleştirmede verilen kararlar
 
@@ -94,6 +102,5 @@ kaldırıldı (robots.txt yorumlayıcı RFC 9309'a göre yazıldı ve testlendi)
 - Sitemap'ler stoğu biten ürünleri içermeyebilir; en yakın model yalnızca model koduna göre seçilir.
 - Fiyat, sitenin sayfa verisinde bildirdiği fiyattır; sepet indirimi veya taksit farkı içermeyebilir.
 - Teklifler site bittiğinde topluca yazılır; ekranda sonuçlar sayfa sayfa değil site site belirir.
-- Bu ortamda FastAPI kurulu olmadığı için 4 HTTP rota testi atlandı; şablonlar Jinja ile ayrıca sınandı.
-  `HttpxTransport` bu ortamda çalıştırılamadı (httpx yok); testler `StdlibTransport` ile gerçek soketler
-  üzerinden yapıldı. Windows sanal ortamında `python -m unittest discover -s tests -t .` hepsini çalıştırır.
+- FastAPI kurulu değilse HTTP rota testleri atlanır (şablonlar yine Jinja ile sınanır); `requirements-test.txt`
+  kurulu ortamda ve CI'da hepsi çalışır. Python ≥ 3.11 gerekir.

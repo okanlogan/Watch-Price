@@ -117,7 +117,7 @@ testleri_calistir.bat
 
 ```bash
 python -m venv .venv && .venv/Scripts/python -m pip install -r requirements-test.txt   # test ortamı (Linux: .venv/bin)
-python -m unittest discover -s tests -t . -v          # 75 birim/entegrasyon testi (FastAPI yoksa rota testleri atlanır)
+python -m unittest discover -s tests -t . -v          # 76 birim/entegrasyon testi (FastAPI yoksa rota testleri atlanır)
 python -m stress.chaos_test --out reports/chaos.json  # 20 kaos senaryosu
 python -m stress.stress_test --refs 240 --retailers 12 --real-catalog --no-tracemalloc --soak 8 --out reports/stress_final.json
 python -m stress.stress_test --profile                # cProfile çıktısıyla (süreler 4-5 kat şişer)
@@ -131,7 +131,8 @@ Testler yalnızca standart kütüphane `unittest` gerektirir (pytest de çalış
 ## Sürekli entegrasyon (`.github/workflows/ci.yml`)
 
 - `main`'e her push ve `main`'e açılan her PR'da çalışır; aynı dal/PR'ın eski çalıştırması iptal edilir.
-- Matris: windows-latest/py3.14 (asıl hedef), ubuntu-latest/py3.14, ubuntu-latest/py3.10 (en eski).
+- Matris: windows-latest/py3.14 (asıl hedef), ubuntu-latest/py3.14, ubuntu-latest/py3.11 (en eski; sabitlenmiş
+  `python-multipart`/`fastapi` sürümleri ≥3.11 istiyor).
 - `MOCK_SCRAPER=true`, `SAAT_DATA_DIR` geçici klasör; bağımlılıklar `requirements-test.txt` (masaüstü ve
   paketleme paketleri yok).
 - Sıra ve süre sınırları: birim (5 dk) → kaos (5 dk) → stres 240×12, gerçek katalog, soak 3 (8 dk); iş 20 dk.

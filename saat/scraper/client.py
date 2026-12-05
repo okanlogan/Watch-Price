@@ -47,6 +47,7 @@ class _Host:
     failures: int = 0
     base_delay: float = 0.0  # robots.txt Crawl-delay dahil olağan bekleme
     last_sent: float = float("-inf")  # Siteye son isteğin gerçekten gönderildiği an
+    last_ok: float = float("-inf")  # Siteden son başarılı (yeniden denenmeyen) yanıtın geldiği an
 
 
 @dataclass
@@ -246,6 +247,7 @@ class AsyncScraper:
         """Yeniden denemeli tek istek. 2xx-4xx yanıtı döndürür; 401/403/429'da `Blocked` fırlatır."""
         settings = self.settings
         last_error = ""
+        started = self._clock()
         for attempt in range(settings.retries + 1):
             self._check_host(origin, host)
             response, error = await self._send(url, host)
@@ -273,6 +275,7 @@ class AsyncScraper:
                         continue
                     break
                 host.failures = 0
+                host.last_ok = self._clock()
                 if host.delay > host.base_delay:  # Başarılı yanıtla hız yavaşça eski haline döner
                     host.delay = max(host.base_delay, host.delay * 0.5)
                 return response
@@ -285,6 +288,11 @@ class AsyncScraper:
             if attempt < settings.retries:
                 self._defer(host, self._backoff(attempt))
                 self.stats.retries += 1
+        # Devre "site çöktü" içindir. Bu adres denenirken site başka bir isteğe başarıyla yanıt verdiyse
+        # site ayakta, yalnız bu adres şanssız: üst üste hata sayılmaz. Aksi halde yeniden denemeleri
+        # uzun süren başarısız adresler sona yığılıp ayakta olan siteye devre açtırıyordu.
+        if host.last_ok > started:
+            raise FetchError(f"{last_error} ({settings.retries + 1} deneme): {url}")
         host.failures += 1
         if host.failures >= settings.circuit_threshold:
             host.circuit_until = self._clock() + settings.circuit_cooldown
