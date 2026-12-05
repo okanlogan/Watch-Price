@@ -38,9 +38,9 @@ jobs:
           - os: ubuntu-latest    # Desteklenen en eski sürüm (sabitlenmiş paketler ≥3.11 istiyor)
             python: "3.11"
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: ${{ matrix.python }}
           cache: pip
@@ -71,7 +71,7 @@ jobs:
 
       - name: Raporları yükle
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: reports-${{ matrix.os }}-py${{ matrix.python }}
           path: |
