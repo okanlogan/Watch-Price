@@ -7,7 +7,6 @@ import threading
 import time
 
 import uvicorn
-import webview
 
 from . import config
 from .web.app import app
@@ -65,11 +64,21 @@ def main() -> int:
         _message_box(f"Uygulama başlatılamadı. Ayrıntılar: {config.DATA_DIR / 'uygulama.log'}")
         return 1
     try:
+        import webview  # noqa: PLC0415 - pencere kütüphanesi yalnız pencere açılırken gerekir (sunucu testleri onsuz çalışır)
+
         webview.create_window(APP_TITLE, url, width=1180, height=820, min_size=(420, 600))
         webview.start(gui="edgechromium", private_mode=False,
                       storage_path=str(config.DATA_DIR / "webview"))
     except Exception:
         log.exception("Pencere açılamadı")
+        # Yedek yol: arayüz varsayılan tarayıcıda açılır; sunucu bu mesaj kutusu kapanana dek çalışır.
+        import webbrowser  # noqa: PLC0415
+
+        if webbrowser.open(url):
+            _message_box("Uygulama penceresi açılamadı (Microsoft Edge WebView2 gerekli), arayüz tarayıcıda "
+                         "açıldı.\n\nİşin bitince Tamam'a bas: uygulama kapanır.\n\n"
+                         f"Ayrıntılar: {config.DATA_DIR / 'uygulama.log'}")
+            return 0
         _message_box("Pencere açılamadı. Bilgisayarda Microsoft Edge WebView2 kurulu olmalı.\n\n"
                      f"Ayrıntılar: {config.DATA_DIR / 'uygulama.log'}")
         return 1

@@ -92,6 +92,37 @@ class RouteTest(DbTestCase):
         self.assertIn("9.936,05 ₺", self.client.get(f"/arastirma/{search_id}").text)
         self.assertEqual(self.client.get("/arastirma/9999").status_code, 404)
 
+    def test_catalog_status_disappears_when_ready(self):
+        self.assertIn("hazırlanıyor", self.client.get("/katalog-durumu").text)
+        with self.conn:
+            self.conn.executemany("INSERT INTO catalog_state (site, refreshed_at) VALUES (?, 1)",
+                                  [(site.key,) for site in SITES])
+        self.assertNotIn("hazırlanıyor", self.client.get("/katalog-durumu").text)
+
+    def test_desktop_server_starts_on_free_port_and_stops(self):
+        import httpx
+
+        from saat import desktop
+        from saat.storage import catalog_repo
+
+        async def no_preload(app):
+            return None
+
+        originals = (self.web._refresh_catalogs, catalog_repo.seed_from_bundle)
+        self.web._refresh_catalogs, catalog_repo.seed_from_bundle = no_preload, lambda conn: None
+        try:
+            server, thread, url = desktop.start_server()
+            try:
+                response = httpx.get(url + "/", timeout=10)
+                self.assertEqual(response.status_code, 200)
+                self.assertIn("Saat Karşılaştırma", response.text)
+                self.assertFalse(url.endswith(":0"))
+            finally:
+                desktop.stop_server(server, thread)
+        finally:
+            self.web._refresh_catalogs, catalog_repo.seed_from_bundle = originals
+        self.assertFalse(thread.is_alive())
+
     def test_delete_requires_same_origin(self):
         with self.conn:
             search_id = db.get_or_create_search(self.conn, "k", "Casio GA-2100", "casio")

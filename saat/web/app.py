@@ -4,6 +4,7 @@ Bu katman yalnızca HTTP ve şablonlarla ilgilenir; iş mantığı `service/`, v
 ağ `scraper/` içindedir.
 """
 import asyncio
+import logging
 from contextlib import asynccontextmanager
 from urllib.parse import urlsplit
 
@@ -18,6 +19,8 @@ from ..scraper.client import AsyncScraper
 from ..service import archive, catalog_sync, search, similar
 from ..storage import catalog_repo, db
 from .render import BASE, THEME_KEY as _THEME_KEY, THEMES as _THEMES, configure
+
+log = logging.getLogger("saatapp.web")
 
 templates = Jinja2Templates(directory=BASE / "templates")
 configure(templates.env)
@@ -77,10 +80,11 @@ async def _run_in_background(app: FastAPI, run_id: int, query: ParsedQuery, use_
                                 gate=app.state.search_gate)
     except Exception:
         # Son savunma hattı: run_search kendi finish_run'ına ulaşamadan patlarsa tarama "running" kalmaz.
+        # Hata günlüğe yazılır; yeniden fırlatılmaz (sahipsiz görev hatası olarak konsola dökülmesin).
+        log.exception("Arka plan araması çöktü (run_id=%s)", run_id)
         with conn:
             if db.active_run_id(conn, run_id):
                 db.finish_run(conn, run_id, "error")
-        raise
 
 
 def _start_run(request: Request, search_id: int, query: ParsedQuery, use_cache: bool = True) -> None:

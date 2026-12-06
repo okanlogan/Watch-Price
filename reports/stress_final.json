@@ -14,9 +14,9 @@
     "python": "3.14.2",
     "carried_offers": 1701
   },
-  "rss_start_mb": 50.8,
+  "rss_start_mb": 49.4,
   "catalog": {
-    "seconds": 0.452,
+    "seconds": 0.352,
     "results": {
       "r00": "done",
       "r01": "done",
@@ -43,27 +43,27 @@
       "best_price_exact_pct": 100.0,
       "wrong_prices_written": 0,
       "search_latency_s": {
-        "p50": 1.728,
-        "p95": 3.124,
-        "p99": 3.155,
-        "max": 3.163,
-        "mean": 1.725
+        "p50": 1.242,
+        "p95": 2.306,
+        "p99": 2.326,
+        "max": 2.33,
+        "mean": 1.253
       },
-      "wall_s": 3.214,
-      "cpu_s": 2.719,
-      "cpu_util_pct": 84.6,
-      "rss_peak_mb": 63.6,
-      "rss_end_mb": 63.6,
+      "wall_s": 2.372,
+      "cpu_s": 2.297,
+      "cpu_util_pct": 96.8,
+      "rss_peak_mb": 61.6,
+      "rss_end_mb": 61.6,
       "loop_lag_ms": {
-        "p50": 15.37,
-        "p99": 97.98,
-        "max": 97.98
+        "p50": 11.89,
+        "p99": 64.36,
+        "max": 64.36
       },
       "network_requests": 1701,
-      "throughput_searches_per_s": 74.7,
+      "throughput_searches_per_s": 101.2,
       "submitted_concurrently": 240,
       "active_search_peak": 16,
-      "rss_after_gc_mb": 62.6
+      "rss_after_gc_mb": 60.6
     },
     {
       "round": "2-sicak-onbellek",
@@ -75,27 +75,27 @@
       "best_price_exact_pct": 100.0,
       "wrong_prices_written": 0,
       "search_latency_s": {
-        "p50": 0.958,
-        "p95": 1.792,
-        "p99": 1.796,
-        "max": 1.797,
-        "mean": 0.962
+        "p50": 0.747,
+        "p95": 1.377,
+        "p99": 1.38,
+        "max": 1.38,
+        "mean": 0.743
       },
-      "wall_s": 1.85,
-      "cpu_s": 1.672,
-      "cpu_util_pct": 90.4,
-      "rss_peak_mb": 63.2,
-      "rss_end_mb": 63.2,
+      "wall_s": 1.424,
+      "cpu_s": 1.328,
+      "cpu_util_pct": 93.3,
+      "rss_peak_mb": 61.3,
+      "rss_end_mb": 61.3,
       "loop_lag_ms": {
-        "p50": 71.13,
-        "p99": 112.59,
-        "max": 112.59
+        "p50": 42.49,
+        "p99": 84.99,
+        "max": 84.99
       },
       "network_requests": 0,
-      "throughput_searches_per_s": 129.7,
+      "throughput_searches_per_s": 168.5,
       "submitted_concurrently": 240,
       "active_search_peak": 16,
-      "rss_after_gc_mb": 63.2
+      "rss_after_gc_mb": 61.3
     },
     {
       "round": "3-yenile-onbelleksiz",
@@ -107,42 +107,74 @@
       "best_price_exact_pct": 100.0,
       "wrong_prices_written": 0,
       "search_latency_s": {
-        "p50": 1.968,
-        "p95": 3.55,
-        "p99": 3.586,
-        "max": 3.6,
-        "mean": 1.973
+        "p50": 1.511,
+        "p95": 2.622,
+        "p99": 2.654,
+        "max": 2.658,
+        "mean": 1.481
       },
-      "wall_s": 3.649,
-      "cpu_s": 3.312,
-      "cpu_util_pct": 90.8,
-      "rss_peak_mb": 65.2,
-      "rss_end_mb": 63.9,
+      "wall_s": 2.696,
+      "cpu_s": 2.594,
+      "cpu_util_pct": 96.2,
+      "rss_peak_mb": 63.3,
+      "rss_end_mb": 62.0,
       "loop_lag_ms": {
-        "p50": 15.34,
-        "p99": 121.45,
-        "max": 121.45
+        "p50": 12.41,
+        "p99": 64.66,
+        "max": 64.66
       },
       "network_requests": 1701,
-      "throughput_searches_per_s": 65.8,
+      "throughput_searches_per_s": 89.0,
       "submitted_concurrently": 240,
       "active_search_peak": 16,
-      "rss_after_gc_mb": 63.9
+      "rss_after_gc_mb": 62.0
     }
   ],
   "soak": {
     "laps": [
       {
-        "rss_after_gc_mb": 64.6,
-        "wall_s": 3.604,
+        "rss_after_gc_mb": 62.6,
+        "wall_s": 2.648,
         "crashed": 0,
         "wrong": 0,
         "cache_entries": 1713,
         "compact_cache": 32768
       },
       {
-        "rss_after_gc_mb": 65.3,
-        "wall_s": 3.407,
+        "rss_after_gc_mb": 63.5,
+        "wall_s": 2.412,
+        "crashed": 0,
+        "wrong": 0,
+        "cache_entries": 1713,
+        "compact_cache": 32768
+      },
+      {
+        "rss_after_gc_mb": 64.1,
+        "wall_s": 2.623,
+        "crashed": 0,
+        "wrong": 0,
+        "cache_entries": 1713,
+        "compact_cache": 32768
+      },
+      {
+        "rss_after_gc_mb": 64.7,
+        "wall_s": 2.608,
+        "crashed": 0,
+        "wrong": 0,
+        "cache_entries": 1713,
+        "compact_cache": 32768
+      },
+      {
+        "rss_after_gc_mb": 65.4,
+        "wall_s": 2.547,
+        "crashed": 0,
+        "wrong": 0,
+        "cache_entries": 1713,
+        "compact_cache": 32768
+      },
+      {
+        "rss_after_gc_mb": 65.8,
+        "wall_s": 2.453,
         "crashed": 0,
         "wrong": 0,
         "cache_entries": 1713,
@@ -150,55 +182,23 @@
       },
       {
         "rss_after_gc_mb": 66.1,
-        "wall_s": 3.428,
+        "wall_s": 2.59,
         "crashed": 0,
         "wrong": 0,
         "cache_entries": 1713,
         "compact_cache": 32768
       },
       {
-        "rss_after_gc_mb": 66.6,
-        "wall_s": 3.405,
-        "crashed": 0,
-        "wrong": 0,
-        "cache_entries": 1713,
-        "compact_cache": 32768
-      },
-      {
-        "rss_after_gc_mb": 67.1,
-        "wall_s": 3.664,
-        "crashed": 0,
-        "wrong": 0,
-        "cache_entries": 1713,
-        "compact_cache": 32768
-      },
-      {
-        "rss_after_gc_mb": 67.9,
-        "wall_s": 3.558,
-        "crashed": 0,
-        "wrong": 0,
-        "cache_entries": 1713,
-        "compact_cache": 32768
-      },
-      {
-        "rss_after_gc_mb": 68.2,
-        "wall_s": 3.455,
-        "crashed": 0,
-        "wrong": 0,
-        "cache_entries": 1713,
-        "compact_cache": 32768
-      },
-      {
-        "rss_after_gc_mb": 68.2,
-        "wall_s": 3.384,
+        "rss_after_gc_mb": 66.2,
+        "wall_s": 2.464,
         "crashed": 0,
         "wrong": 0,
         "cache_entries": 1713,
         "compact_cache": 32768
       }
     ],
-    "rss_first_mb": 64.6,
-    "rss_last_mb": 68.2,
+    "rss_first_mb": 62.6,
+    "rss_last_mb": 66.2,
     "rss_growth_mb": 3.6
   },
   "memory": {
@@ -216,10 +216,10 @@
     },
     "peak_inflight": 32,
     "latency_ms": {
-      "p50": 56.77,
-      "p95": 80.65,
-      "p99": 107.93,
-      "max": 375.88
+      "p50": 41.32,
+      "p95": 61.77,
+      "p99": 84.5,
+      "max": 297.39
     },
     "cache_entries": 1713,
     "cache_mb": 2.72
@@ -238,7 +238,7 @@
     "offers": 18711,
     "size_mb": 45.34
   },
-  "rss_end_mb": 59.3,
+  "rss_end_mb": 57.2,
   "verdict": {
     "cokme_yok": true,
     "yanlis_fiyat_yazilmadi": true,

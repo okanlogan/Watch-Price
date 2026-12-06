@@ -8,13 +8,16 @@ Kullanıcının yazdığı saati (ör. `Casio GA-2100`, `Longines L37823987`, `T
 satıcılarının sitelerinde arayan, aynı modeli satıcılar arasında model koduyla eşleştiren, fiyatları
 karşılaştıran ve her araştırmayı arşivde tutan Windows masaüstü uygulaması (FastAPI + HTMX + WebView2).
 
-Bu klasör üç eski klasörün birleşimidir. **Eski klasörlere dokunma; yedek olarak kalırlar:**
+Bu klasör üç eski klasörün birleşimidir. Eski klasörler 2026-12-06'da `../_legacy_backup/` altına taşındı
+(değiştirilmeden; birbirlerinin kardeşi olarak). **Onlara dokunma; uygulama onları kullanmaz.** Karşılaştırma
+gerekirse yalnızca oku. Çalışma alanının kökünde yalnızca bu klasör, `_legacy_backup/`, `CLAUDE.md` ve
+`baslat.bat` (bu klasördeki `baslat.bat`'ı çağırır) bulunur.
 
-| Eski klasör | Ne alındı |
+| Eski klasör (`../_legacy_backup/` altında) | Ne alındı |
 |---|---|
-| `../saat-karsilastirma` | Uygulamanın tamamı (çalışan asıl sürüm): satıcı kaydı, JSON-LD okuyucu, referans çıkarma, katalog, arama, arşiv, arayüz, masaüstü, araçlar, 42 testin mantığı |
-| `../Watch Price Checker` | Yarım kalmış prototip. Alınanlar: 429/503'te `Retry-After` ile yeniden deneme, "şüpheli tarama" kuralı (yeni liste eskisinin yarısından azsa eskisi korunur), başlıktan genel referans çıkarıcı, ek fiyat biçimleri (`12 345,00 TL`, `Fiyat: 1.250 TL ...`). Alınmayanlar ve nedeni README'de |
-| `../Claude Obsidian` | Tasarım bilgi tabanı (wiki). Kurallar ve kararlar buradan; kodla çelişirse wiki'deki kullanıcı kararları önceliklidir |
+| `saat-karsilastirma` | Uygulamanın tamamı (çalışan asıl sürüm): satıcı kaydı, JSON-LD okuyucu, referans çıkarma, katalog, arama, arşiv, arayüz, masaüstü, araçlar, 42 testin mantığı |
+| `Watch Price Checker` | Yarım kalmış prototip. Alınanlar: 429/503'te `Retry-After` ile yeniden deneme, "şüpheli tarama" kuralı (yeni liste eskisinin yarısından azsa eskisi korunur), başlıktan genel referans çıkarıcı, ek fiyat biçimleri (`12 345,00 TL`, `Fiyat: 1.250 TL ...`). Alınmayanlar ve nedeni README'de |
+| `Claude Obsidian` | Tasarım bilgi tabanı (wiki). Kurallar ve kararlar buradan; kodla çelişirse wiki'deki kullanıcı kararları önceliklidir. 2026-12-06 denetimi: tüm kullanıcı kararları kodda. Wiki'de "ileride" diye işaretli, yapılmamış işler: %50'den büyük fiyat farkını işaretleme, GTIN ile çapraz doğrulama, marka/fiyat/stok filtreleri |
 
 ## Değişmez kurallar (kullanıcı ve wiki kararları)
 
@@ -117,7 +120,7 @@ testleri_calistir.bat
 
 ```bash
 python -m venv .venv && .venv/Scripts/python -m pip install -r requirements-test.txt   # test ortamı (Linux: .venv/bin)
-python -m unittest discover -s tests -t . -v          # 76 birim/entegrasyon testi (FastAPI yoksa rota testleri atlanır)
+python -m unittest discover -s tests -t . -v          # 78 birim/entegrasyon testi (FastAPI yoksa rota testleri atlanır)
 python -m stress.chaos_test --out reports/chaos.json  # 20 kaos senaryosu
 python -m stress.stress_test --refs 240 --retailers 12 --real-catalog --no-tracemalloc --soak 8 --out reports/stress_final.json
 python -m stress.stress_test --profile                # cProfile çıktısıyla (süreler 4-5 kat şişer)

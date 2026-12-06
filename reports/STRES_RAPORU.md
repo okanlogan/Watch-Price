@@ -97,6 +97,9 @@ Her senaryoda 6 perakendeci var: 2'si temiz (kontrol), 4'üne hata enjekte edild
 | 15 | Kaos/stres betikleri Windows konsolunda (cp1252) `İ` yazarken çöküyordu | `python -m stress.chaos_test` | stdout/stderr UTF-8'e ayarlanıyor | Betikler her konsolda çalışıyor |
 | 16 | Testlerin gerçek siteye gitmesini engelleyen zorunlu bir kilit yoktu | Denetim | `MOCK_SCRAPER=true` → `guard_live()` yerel olmayan adresi (yönlendirmeler dahil) reddeder; CI'da açık (3 yeni test) | CI gerçek satıcılara istek atamaz |
 | 17 | Devre kesici ayakta olan siteye açılıyordu: yeniden denemeleri uzun süren başarısız adresler sona yığılınca "üst üste 3 hata" sayılıyor, sıradaki tüm ürünler "yanıt vermiyor" alıyordu | CI (Ubuntu) `503_firtinasi`: r03 kapsama 64 % (< 70); yerelde 8 çalıştırmanın 3'ünde devre açıldı, 68 %'e kadar düştü | Adres denenirken siteden başarılı yanıt geldiyse (`_Host.last_ok`) o hata devre sayacına eklenmez (yeni test) | 15 çalıştırmada devre hiç açılmadı, r03 sabit 84 %; gerçekten çökmüş sitede davranış aynı |
+| 18 | `baslat.bat` yarıda kalan ilk kurulumdan sonra bir daha açılmıyordu: sanal ortam klasörü var diye paketler hiç kurulmuyor, `ModuleNotFoundError: No module named 'uvicorn'` ile çöküyor, pencere `pause` olmadığı için hatayı göstermeden kapanıyordu | Paketsiz sanal ortamla `-m saat` çalıştırılarak yeniden üretildi | Yeni başlatıcı: kurulum damgası (`kurulum-tamam.txt` = `requirements.txt` kopyası) yoksa ya da farklıysa kurulum yeniden yapılır; her adımın çıkış kodu denetlenir, hata olursa `pause`; içe aktarma ön denetimi; uygulama `pythonw` ile konsolsuz açılır; Python 3.11+ yoksa (Store kısayolu dahil) anlaşılır mesaj | `uvicorn` silinmiş sanal ortamda başlatıcı eksiği kurdu ve uygulamayı açtı (3 sn); kök başlatıcıdan da açıldı |
+| 19 | Çöken arka plan araması `RuntimeError`'ı yeniden fırlattığı için asyncio konsola "Task exception was never retrieved" döküyordu | Test çıktısı | Hata `saatapp.web` günlüğüne yazılıyor, tarama `error` olarak kapanıyor | Konsolda sahipsiz görev hatası yok |
+| 20 | Eski sürümdeki 2 test birleşik projeye taşınmamıştı (masaüstü sunucusunun boş portta açılıp kapanması, `/katalog-durumu`) | Eski klasörlerin denetimi | Testler eklendi; `webview` artık yalnız pencere açılırken içe aktarılıyor, böylece sunucu testi CI'da da çalışıyor | 78 test |
 
 ### Önce / sonra (aynı ölçüm ayarı)
 
@@ -139,11 +142,12 @@ Gerçek katalogla eski davranış (arama başına bağlantı, sınırsız) ve ye
 - **`StdlibTransport` bağlantı havuzu tutmaz:** testlerde ve httpx olmayan ortamda kullanılır. Üretimde
   `HttpxTransport` bağlantı havuzu kullanır, ama bu ortamda httpx olmadığı için çalıştırılamadı.
 
-## 5. Son doğrulama (2026-12-05, Python 3.14.2, Windows 11, `MOCK_SCRAPER=true`)
+## 5. Son doğrulama (2026-12-06, Python 3.14.2, Windows 11, `MOCK_SCRAPER=true`)
 
 | Paket | Sonuç |
 |---|---|
-| Birim + entegrasyon | 76/76 geçti |
+| Birim + entegrasyon | 78/78 geçti |
+| Başlatma duman testi | Kök ve proje `baslat.bat`: pencere açıldı, `/`, `/arsiv`, `/saticilar`, `/katalog-durumu`, `/oneri` → 200; uygulama günlüğünde hata yok |
 | Kaos | 20/20 senaryo geçti (`reports/chaos.json`) |
 | Stres 240 ref × 12 satıcı, gerçek katalog (104 bin adres), soak 8 | Tüm hükümler geçti (`reports/stress_final.json`) |
 
@@ -151,12 +155,12 @@ Stres turları (240 eşzamanlı arama; bulunma, satıcı sayısı ve en düşük
 
 | Tur | Arama gecikmesi p50 / p95 / p99 (sn) | Duvar (sn) | CPU (sn) |
 |---|---|---|---|
-| Soğuk | 1,61 / 3,02 / 3,05 | 3,11 | 2,88 |
-| Sıcak önbellek | 0,80 / 1,42 / 1,43 | 1,47 | 1,38 |
-| Önbelleksiz yenileme | 1,38 / 2,49 / 2,52 | 2,56 | 2,38 |
+| Soğuk | 1,24 / 2,31 / 2,33 | 2,37 | 2,30 |
+| Sıcak önbellek | 0,75 / 1,38 / 1,38 | 1,42 | 1,33 |
+| Önbelleksiz yenileme | 1,51 / 2,62 / 2,65 | 2,70 | 2,59 |
 
-Ağ çağrısı gecikmesi p50 44 ms, p99 90 ms; 17.034 sahte sunucu isteği; zirve 32 eşzamanlı istek (genel sınır),
+Ağ çağrısı gecikmesi p50 41 ms, p99 85 ms; 17.034 sahte sunucu isteği; zirve 32 eşzamanlı istek (genel sınır),
 site başına ≤ 4 (ayar). Veritabanı bütünlüğü `ok`, yetim teklif 0, "running" kalan tarama 0.
-Bellek: RSS başlangıç 50,7 MB; soak turlarında GC sonrası 64,1 → 67,6 MB ve tur başına artış 0,6 → 0,1 MB'a
+Bellek: RSS başlangıç 49,4 MB; soak turlarında GC sonrası 62,6 → 66,2 MB ve tur başına artış 0,9 → 0,1 MB'a
 düşerek düzleşiyor (sızıntı değil, önbelleklerin dolması; sınır 15 MB).
 

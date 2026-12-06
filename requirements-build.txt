@@ -1,0 +1,3 @@
+# Paketleme (paketle.bat): tek dosyalik .exe
+pyinstaller==6.22.3
+pillow

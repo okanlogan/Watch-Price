@@ -7,14 +7,19 @@ eşleştiren, fiyatları karşılaştıran ve her satıcının orijinal sattığ
 masaüstü uygulaması. Araştırdığın her saat arşivde kalır.
 
 Bu klasör `saat-karsilastirma`, `Watch Price Checker` ve `Claude Obsidian` klasörlerinin birleşimidir.
-Eski klasörler değiştirilmedi. Mimari ve çalışma kuralları için [CLAUDE.md](CLAUDE.md), stres ve kaos
+Eski klasörler değiştirilmeden çalışma alanındaki `_legacy_backup/` klasörüne taşındı. Mimari ve çalışma kuralları için [CLAUDE.md](CLAUDE.md), stres ve kaos
 testi sonuçları için [reports/STRES_RAPORU.md](reports/STRES_RAPORU.md).
 
 ## Kullanım
 
-- **Kaynaktan çalıştırma:** `baslat.bat` (ilk açılışta `%USERPROFILE%\.saat-karsilastirma\venv-unified`
-  sanal ortamını kurar; eski sürümün ortamına dokunmaz).
-- **Tek dosyalık uygulama:** `paketle.bat` → `dist\SaatKarsilastirma.exe`.
+- **Kaynaktan çalıştırma:** `baslat.bat`'a çift tıkla (bu klasördeki ya da çalışma alanı kökündeki; kökteki
+  bunu çağırır). Python 3.11+ gerekir. İlk açılışta `%USERPROFILE%\.saat-karsilastirma\venv-unified` sanal
+  ortamını kurar (OneDrive dışında; eski sürümün ortamına dokunmaz) ve `requirements.txt` paketlerini yükler
+  (1-3 dk). Yarıda kalan kurulum bir sonraki açılışta kendiliğinden tamamlanır; `requirements.txt` değişince
+  paketler yeniden kurulur. Uygulama konsolsuz kendi penceresinde açılır. Bir adım başarısız olursa konsol
+  kapanmaz, hata yazılı kalır. Pencere (WebView2) açılamazsa arayüz varsayılan tarayıcıda açılır.
+- **Tek dosyalık uygulama:** `paketle.bat` → `dist\SaatKarsilastirma.exe` (paketleme araçları
+  `requirements-build.txt`).
 - Arşiv eski sürümle aynı dosyadadır: `%USERPROFILE%\.saat-karsilastirma\saat.db`. Eski araştırmalar
   görünür. Yükseltme yalnızca ekleme yapar (yeni dizinler); eski sürüm aynı dosyayı açmaya devam edebilir.
 - Satıcı listeleri uygulamayla gelir (104.388 adres); ilk arama beklemez, listeler arka planda günde bir
@@ -25,7 +30,8 @@ testi sonuçları için [reports/STRES_RAPORU.md](reports/STRES_RAPORU.md).
 ```
 saat-karsilastirma-unified/
 ├── CLAUDE.md, README.md
-├── baslat.bat, paketle.bat, testleri_calistir.bat, uygulama.py, requirements.txt
+├── baslat.bat, paketle.bat, testleri_calistir.bat, uygulama.py
+├── requirements.txt (çalışma), requirements-build.txt (paket), requirements-test.txt (test/CI)
 ├── saat/
 │   ├── config.py        Tüm ayarlar
 │   ├── core/            Saf mantık: metin, fiyat, referans, ürün sayfası, sorgu, karşılaştırma, satıcılar
@@ -35,7 +41,7 @@ saat-karsilastirma-unified/
 │   ├── web/             FastAPI rotaları, Jinja şablonları, CSS/HTMX
 │   ├── desktop.py       WebView2 penceresi
 │   └── data/            Uygulamayla gelen katalog
-├── tests/               76 test + sahte perakendeci sunucusu (mockshop.py)
+├── tests/               78 test + sahte perakendeci sunucusu (mockshop.py)
 ├── stress/              Stres testi, kaos testi, sıcak nokta ölçümü
 ├── tools/               satici_denetle.py
 ├── packaging/           İkon, katalog paketleyici
