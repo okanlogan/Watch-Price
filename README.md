@@ -1,6 +1,6 @@
 # Saat Karşılaştırma (birleşik sürüm)
 
-[![CI](https://github.com/okanlogan/saat-karsilastirma/actions/workflows/ci.yml/badge.svg)](https://github.com/okanlogan/saat-karsilastirma/actions/workflows/ci.yml)
+[![CI](https://github.com/okanlogan/Watch-Price/actions/workflows/ci.yml/badge.svg)](https://github.com/okanlogan/Watch-Price/actions/workflows/ci.yml)
 
 Yazdığın saati Türk saat satıcılarının sitelerinde arayan, aynı modeli satıcılar arasında model koduyla
 eşleştiren, fiyatları karşılaştıran ve her satıcının orijinal sattığına dair kanıtı gösteren Windows
